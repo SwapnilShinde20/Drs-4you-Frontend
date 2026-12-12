@@ -1,12 +1,132 @@
-# React + Vite
+# Drs-4you Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive React frontend for the Drs-4you healthcare platform. It presents medical services, specialists, blogs, company information, contact options, appointment requests, and patient-login entry points.
 
-Currently, two official plugins are available:
+## Technology stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19
+- React Router DOM 7
+- Vite 6
+- Tailwind CSS 3
+- Axios
+- Framer Motion
+- React Icons / Remix Icon
+- React Paginate
+- Jodit React
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Landing page with healthcare benefits, specialist highlights, testimonials, FAQs, and footer
+- Service and specialty directory with paginated cards
+- Specialty detail pages with rich medical content
+- Specialist directory and doctor profile pages
+- Blog listing, search/filter controls, pagination, and article detail routing
+- About and contact pages
+- Appointment and consultation request forms
+- Patient login page
+- Google Maps, WhatsApp, social-media, phone, and external telehealth links
+- Responsive desktop and mobile navigation
+
+## Routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Home |
+| `/services` | Medical specialties |
+| `/Category/:category` | Specialty details |
+| `/specialist` | Specialist directory |
+| `/doctor/:id` | Specialist profile |
+| `/about` | About Drs-4you |
+| `/blogs` | Blog listing |
+| `/blog/:id` | Blog details |
+| `/contact-us` | Contact page |
+| `/login` | Login page |
+
+The router is configured in `src/main.jsx`. Browser route rewriting is configured in `vercel.json` for deployment on Vercel.
+
+## Project structure
+
+```text
+Frontend/
+├── public/
+├── src/
+│   ├── assets/
+│   │   ├── Fonts/
+│   │   └── Images/
+│   ├── components/
+│   │   ├── Header/
+│   │   ├── HeroSection/
+│   │   ├── AppointmentForm/
+│   │   ├── ContactForm/
+│   │   ├── Specialities/
+│   │   ├── Specialist/
+│   │   └── ...
+│   ├── Hooks/
+│   │   └── useFetch.js
+│   ├── Pages/
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── .env
+├── index.html
+├── package.json
+├── tailwind.config.js
+├── vite.config.js
+└── vercel.json
+```
+
+## Prerequisites
+
+- Node.js 18 or newer is recommended
+- npm
+
+## Installation and local development
+
+```powershell
+cd Frontend
+npm install
+npm run dev
+```
+
+Vite will print the local development URL, normally `http://localhost:5173`.
+
+## Available scripts
+
+```powershell
+npm run dev      # Start the Vite development server
+npm run build    # Create a production build in dist/
+npm run preview  # Preview the production build locally
+npm run lint     # Run ESLint
+```
+
+## Environment configuration
+
+Create or update `Frontend/.env`:
+
+```dotenv
+VITE_BACKEND_URL=http://localhost:8000
+```
+
+The backend URL is supplied as `VITE_BACKEND_URL`; keep backend URLs out of source control if they contain private endpoints or credentials. The current hero implementation also contains a direct local Strapi request to `http://localhost:1337/api/home`, and `useFetch.js` can be used for future API-backed data.
+
+## Form submissions and external services
+
+Appointment, welcome, and contact forms submit form data to a Google Apps Script endpoint with the target sheet specified through `sheetName`. The integration uses `application/x-www-form-urlencoded` data.
+
+The application also links to:
+
+- Softlink International telehealth for patient login and appointment booking
+- WhatsApp
+- Social-media profiles
+- A Google Maps embed
+
+## Data handling
+
+Most page content is currently defined locally in React components:
+
+- Services and specialties are in the specialty page components
+- Specialist profiles are in the specialist page components
+- Blogs are in the blog page component
+- Reusable page sections are split into components under `src/components`
+
+Before production use, replace placeholder/local data and verify that the current external links and Google Apps Script endpoint are intended for the live deployment.
